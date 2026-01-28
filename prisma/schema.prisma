@@ -1,0 +1,60 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  fullname      String
+  birthday      String
+  address       String
+  timesaveinfor DateTime @default(now())
+  image         String?
+  arrauth       Json?
+  email         String
+  password      String
+  refreshToken  String?
+
+  role   Role? @relation(fields: [roleId], references: [id])
+  roleId Int?
+
+  diabetes Diabete[]
+
+  @@map("users")
+}
+
+model Role {
+  id    Int    @id @default(autoincrement())
+  name  String
+  users User[]
+
+  @@map("roles")
+}
+
+model Diabete {
+  id                  Int      @id @default(autoincrement())
+  hbac1               Float
+  fastingglucose      Float
+  postprandialglucose Float
+  outcome             Boolean
+  timesave            DateTime @default(now())
+  time                Int?
+  note                String?
+  User                User?    @relation(fields: [userId], references: [id])
+  userId              Int?
+
+  @@map("diabetes")
+}
+
+// admin thi quan ly user
+// bac si thi quan ly benh an cua benh nhan, co the tim kiem thong tin kham chua benh dua vao khuon mat
